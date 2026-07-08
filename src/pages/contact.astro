@@ -4,15 +4,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const PageTitle = 'Contact Me';
 
 ---
-<BaseLayout PageTitle={PageTitle}/>
-
-<section id="contact">
-<h2>Contact Me</h2>
-<form>
-<input type="text" placeholder="Your Name">
-<input type="email" placeholder="Your Email">
-<textarea placeholder="Your Message"></textarea>
-<button type="submit">Send</button>
-</form>
-</section>
-</html>
+<BaseLayout PageTitle={PageTitle}>
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <fluent-card class="content-card">
+      <form class="contact-form">
+        <label>
+          Name
+          <fluent-text-field placeholder="Your Name"></fluent-text-field>
+        </label>
+        <label>
+          Email
+          <fluent-text-field type="email" placeholder="Your Email"></fluent-text-field>
+        </label>
+        <label>
+          Message
+          <fluent-text-area placeholder="Your Message"></fluent-text-area>
+        </label>
+        <fluent-button appearance="accent" type="submit">Send</fluent-button>
+      </form>
+    </fluent-card>
+  </section>
+</BaseLayout>

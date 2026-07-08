@@ -1,9 +1,27 @@
 ---
-import '../styles/global.css';
+const normalizePath = (path) => {
+  if (path.length > 1 && path.endsWith('/')) return path.slice(0, -1);
+  return path;
+};
+
+const currentPath = normalizePath(Astro.url.pathname);
+const navItems = [
+  { href: '/', label: 'Home' },
+  { href: '/portfolio/', label: 'Portfolio' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+];
 ---
-<div class="navigation">
-<li><a href="/">Home</a></li>
-<li><a href="/portfolio/">Portfolio</a></li>
-<li><a href="/about/">About</a></li>
-<li><a href="/contact/">Contact</a></li>
-</div>
+{
+  navItems.map(({ href, label }) => {
+    const itemPath = normalizePath(href);
+    const isActive = currentPath === itemPath;
+    return (
+      <li>
+        <a class={`nav-link${isActive ? ' is-active' : ''}`} href={href} aria-current={isActive ? 'page' : undefined}>
+          <fluent-button appearance={isActive ? 'stealth' : 'outline'}>{label}</fluent-button>
+        </a>
+      </li>
+    );
+  })
+}

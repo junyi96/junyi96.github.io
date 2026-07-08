@@ -1,21 +1,114 @@
 ---
-import Header from '../components/Header.astro';
+import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
 const { PageTitle } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content={Astro.generator} />
-<title>{PageTitle}</title>
-</head>
-<header>
-<nav>
-<h2>My Portfolio</h2>
-<ul>
-<Navigation />
-</ul>
-</nav>
-</header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{PageTitle}</title>
+    <script is:inline>
+      (() => {
+        const THEME_KEY = "theme-preference";
+        const storedTheme = localStorage.getItem(THEME_KEY);
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme =
+          storedTheme === "light" || storedTheme === "dark"
+            ? storedTheme
+            : prefersDark
+              ? "dark"
+              : "light";
+
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+      })();
+    </script>
+    <script type="module">
+      import {
+        provideFluentDesignSystem,
+        fluentButton,
+        fluentCard,
+        fluentSwitch,
+        fluentTextField,
+        fluentTextArea,
+      } from "@fluentui/web-components";
+
+      provideFluentDesignSystem().register(
+        fluentButton(),
+        fluentCard(),
+        fluentSwitch(),
+        fluentTextField(),
+        fluentTextArea(),
+      );
+
+      const THEME_KEY = "theme-preference";
+      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+      const getStoredTheme = () => {
+        const value = localStorage.getItem(THEME_KEY);
+        return value === "light" || value === "dark" ? value : null;
+      };
+
+      const getResolvedTheme = () => getStoredTheme() ?? (mediaQuery.matches ? "dark" : "light");
+
+      const applyTheme = (theme, { persist = false } = {}) => {
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+
+        if (persist) {
+          localStorage.setItem(THEME_KEY, theme);
+        }
+
+        const themeToggle = document.getElementById("theme-toggle");
+        if (themeToggle) {
+          themeToggle.checked = theme === "dark";
+          themeToggle.setAttribute("aria-label", "Dark mode");
+          themeToggle.setAttribute("title", "Dark mode");
+        }
+      };
+
+      const handleSystemThemeChange = (event) => {
+        if (getStoredTheme() !== null) return;
+        applyTheme(event.matches ? "dark" : "light");
+      };
+
+      const initializeThemeToggle = () => {
+        applyTheme(getResolvedTheme());
+        const themeToggle = document.getElementById("theme-toggle");
+        if (!themeToggle) return;
+
+        themeToggle.addEventListener("change", () => {
+          const nextTheme = themeToggle.checked ? "dark" : "light";
+          applyTheme(nextTheme, { persist: true });
+        });
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initializeThemeToggle);
+      } else {
+        initializeThemeToggle();
+      }
+
+      mediaQuery.addEventListener("change", handleSystemThemeChange);
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary">
+        <h1 class="site-title">My Portfolio</h1>
+        <div class="site-nav-controls">
+          <ul class="nav-list">
+            <Navigation />
+          </ul>
+          <fluent-switch id="theme-toggle" class="theme-toggle">Dark mode</fluent-switch>
+        </div>
+      </nav>
+    </header>
+    <main class="page-content">
+      <slot />
+    </main>
+  </body>
+</html>
