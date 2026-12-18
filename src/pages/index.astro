@@ -3,7 +3,7 @@ import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 const PageTitle = 'Home';
 ---
-<BaseLayout PageTitle={PageTitle}/>
+<BaseLayout PageTitle={PageTitle}>
 <section id="home">
 <h1>Welcome to My Portfolio</h1>
 <p>Showcasing my projects and skills.</p>
@@ -13,6 +13,4 @@ const PageTitle = 'Home';
 <a href="/games/52cards">Hosting solitare card game I created. (Work in Progress)</a>
 </section>
 
-</body>
-</html>
-
+</BaseLayout>

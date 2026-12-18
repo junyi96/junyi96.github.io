@@ -4,10 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const PageTitle = '52 cards';
 //import { ClientOnly } from 'astro/components';
 ---
-<BaseLayout PageTitle={PageTitle}/>
-<html>
-  <body>
-    <div style="display: flex; justify-content: center; align-items: center; min-height: 10vh;"></div>
+<BaseLayout PageTitle={PageTitle}>
+    <div style="display: flex; justify-content: center; align-items: center; min-height: 10vh;">
     <iframe class = "unity-3d"
       src="/52cards/index.html"
       style="width: 960px; height: 600px; border: none;"
@@ -15,5 +13,4 @@ const PageTitle = '52 cards';
       allowfullscreen
     ></iframe>
   </div>
-  </body>
-</html>
+</BaseLayout>
