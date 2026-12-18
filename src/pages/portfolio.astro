@@ -4,7 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const PageTitle = 'My Portfolio';
 
 ---
-<BaseLayout PageTitle={PageTitle}/>
+<BaseLayout PageTitle={PageTitle}>
 <section id="portfolio">
 <h1>My Projects</h1>
 <!-- Add your projects here -->
@@ -13,4 +13,4 @@ const PageTitle = 'My Portfolio';
     <p>A classic solitare card game built with Unity.(Note that it is still a work-in-progress) </p>
         <a href="/games/52cards">Play Now</a>
 </section>
-</html>
+</BaseLayout>
